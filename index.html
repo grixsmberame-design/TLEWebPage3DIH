@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Index | SSLG</title>
+    <script async defer crossorigin="anonymous" src="https://connect.facebook.net/en_US/sdk.js#xfbml=1&version=v18.0"></script>
+
+    <style>
+	.banner {
+	   width: 100%;
+	   height: 250px;
+	   background-image:
+	     linear-gradient(to left, rgba(0, 0, 0, 0) 30%, rgba(0, 0, 0, 0.85) 100%),
+	     url('SSLG Facebook Cover Page.png');
+
+	   background-size: 100% 100%; 
+           background-repeat: no-repeat;
+           background-position: center; 
+           background-color: #111;
+	   color: white;
+	   text-align: left;
+
+	   display: flex;
+	   flex-direction: column;
+	   justify-content: flex-end;
+	   align-items: left;
+	   padding-bottom: 85px;
+	   padding-left: 50px;
+	   box-sizing: border-box;
+	   border-radius: 15px 15px 0 0;
+	}
+	.banner h1 {
+	   margin: 0 0 5px 0;
+	}
+	.banner p {
+	   margin: 0;
+	}
+	.navbar {
+            background-color: #ffffff;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 25px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+            border-radius: 0 0 0 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .navbar a {
+            background-color: #9e1515;
+            color: white;
+            text-decoration: none;
+            padding: 8px 18px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+        .navbar a.active {
+            background-color: #580606;
+            text-decoration: none;
+        }
+        .navbar a:hover {
+            background-color: #580606;
+        }
+        .nav-line {
+            flex-grow: 1;
+            height: 3px;
+            background-color: #9e1515;
+            margin-left: 15px;
+            border-radius: 2px;
+        }
+	.bodybox {
+	    background: linear-gradient(#9e1515, #580606);
+            border-radius: 15px;
+            padding: 25px 30px;
+            margin-top: 20px;
+            min-height: 300px;
+            box-sizing: border-box;
+	}
+	.latestupdates {
+	    display: flex;
+	    align-items: center;
+	    gap: 15px;
+	    margin-bottom: 25px;
+	}
+	.bg {
+	    background-color: #ffffff;
+            color: #9e1515;
+            font-weight: bold;
+            font-size: 13px;
+            padding: 6px 14px;
+            border-radius: 6px;
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+	}
+	.linekem {
+	    flex-grow: 1;
+            height: 3px;
+            background-color: white;
+            border-radius: 2px;
+	}
+	.carousel-kale {
+	    position: relative;
+    	    width: 100%;
+      	    max-width: 1120px;
+      	    height: 500px;
+     	    background: transparent;
+      	    border-radius: 24px;
+      	    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.16);
+     	    display: flex;
+      	    align-items: center;
+      	    justify-content: center;
+      	    overflow: hidden;
+     	    padding: 20px;
+	}
+	.carousel-lagayan {
+	    position: relative;
+   	    width: 100%;
+     	    height: 100%;
+    	    display: flex;
+     	    align-items: center;
+    	    justify-content: center;
+	}
+	.kale {
+	    position: absolute;
+      	    width: 340px;
+      	    height: 410px;
+      	    background: #ffffff;
+      	    border-radius: 18px;
+      	    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+      	    overflow: hidden;
+      	    display: flex;
+      	    flex-direction: column;
+      	    cursor: pointer;
+     	    user-select: none;
+	
+	transition:
+	    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+	    opacity 0.65s ease,
+	    box-shadow 0.55s ease;
+	}
+
+	.kale.is-gitna {
+	    transform: translateX(0) scale(1);
+      	    opacity: 1;
+     	    z-index: 5;
+     	    box-shadow: 0 18px 38px rgba(0, 0, 0, 0.28);
+	}
+
+	.kale.is-gitna:hover {
+	    transform: translateX(0) translateY(-10px) scale(1.03);
+      	    box-shadow: 0 26px 50px rgba(0, 0, 0, 0.36);
+	}
+
+	.kale.is-kaliwa {
+	    transform: translateX(-330px) scale(0.75);
+	    opacity: 0.75;
+	    z-index: 3;
+	}
+
+	.kale.is-kaliwa:hover {
+	    transform: translateX(-330px) translateY(-6px) scale(0.8);
+	    opacity: 0.95;
+	}
+
+	.kale.is-kanan {
+	    transform: translateX(330px) scale(0.75);
+	    opacity: 0.75;
+	    z-index: 3;
+	}
+
+	.kale.is-kanan:hover {
+	    transform: translateX(330px) translateY(-6px) scale(0.8);
+	    opacity: 0.95;
+	}
+
+	.kale.is-tago-kaliwa {
+	    transform: translateX(-520px) scale(0.50);
+	    opacity: 0;
+	    z-index: 1;
+	    pointer-events: none;
+	}
+
+	.kale.is-tago-kanan {
+	    transform: translateX(520px) scale(0.50);
+	    opacity: 0;
+	    z-index: 1;
+	    pointer-events: none;
+	}
+
+	.card-fb {
+	    width: 100%;
+      	    height: 230px;
+   	    overflow: hidden;
+    	    background: #e9ecef;
+     	    position: relative;
+	}
+
+	.card-fb img {
+	    width: 100%;
+            height: 100%;
+    	    object-fit: cover;
+    	    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+	}
+
+	.kale.is-gitna:hover .card-fb img {
+	    transform: scale(1.08);
+	}
+
+	.bodycard {
+	    padding: 18px 20px;
+     	    display: flex;
+    	    flex-direction: column;
+    	    justify-content: space-between;
+    	    flex: 1;
+	}
+
+	.tagofcard {
+	    display: inline-block;
+    	    font-size: 11px;
+     	    font-weight: 700;
+     	    text-transform: uppercase;
+     	    letter-spacing: 0.8px;
+     	    color: #1877f2;
+    	    margin-bottom: 6px;
+	}
+
+	.titlecard {
+	    font-size: 17px;
+    	    font-weight: 700;
+     	    color: #1c1e21;
+     	    margin-bottom: 6px;
+	}
+
+	.decard {
+	    font-size: 13px;
+    	    color: #606770;
+    	    line-height: 1.45;
+	}
+
+	.arrows {
+	    position: absolute;
+    	    top: 50%;
+            transform: translateY(-50%);
+    	    width: 48px;
+    	    height: 48px;
+    	    border-radius: 50%;
+    	    border: 2px solid rgba(255, 255, 255, 0.9);
+            background: rgba(255, 255, 255, 0.18);
+   	    backdrop-filter: blur(6px);
+    	    color: #ffffff;
+    	    font-size: 22px;
+   	    cursor: pointer;
+       	    display: flex;
+    	    align-items: center;
+    	    justify-content: center;
+   	    z-index: 10;
+            transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+	}
+
+	.arrows.left {
+	    left: 22px;
+	}
+
+	.arrows.right {
+	    right :22px;
+	}
+
+	.arrows:hover {
+	    background: #ffffff;
+    	    color: #9e1515;
+    	    transform: translateY(-50%) scale(1.1);
+     	    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+	}
+
+	.pagedots {
+	    position: absolute;
+    	    bottom: 16px;
+     	    display: flex;
+     	    gap: 8px;
+    	    z-index: 10;
+	}
+
+	.dot {
+	    width: 9px;
+     	    height: 9px;
+    	    border-radius: 50%;
+    	    background: rgba(255, 255, 255, 0.45);
+            border: none;
+     	    cursor: pointer;
+    	    transition: all 0.35s ease;
+	}
+
+	.dot.active {
+	    width: 24px;
+      	    border-radius: 6px;
+      	    background: #ffffff;
+	}
+
+	@media (max-width: 960px) {
+	    .card { width: 290px; height: 380px; }
+      	    .card.is-left { transform: translateX(-230px) scale(0.75); }
+    	    .card.is-left:hover { transform: translateX(-230px) translateY(-6px) scale(0.79); }
+  	    .card.is-right { transform: translateX(230px) scale(0.75); }
+            .card.is-right:hover { transform: translateX(230px) translateY(-6px) scale(0.79); }
+	}
+
+	@media (max-width: 640px) {
+	    .carousel-wrapper { height: 460px; }
+    	    .card { width: 260px; height: 360px; }
+    	    .card.is-left { transform: translateX(-140px) scale(0.72); opacity: 0.45; }
+    	    .card.is-right { transform: translateX(140px) scale(0.72); opacity: 0.45; }
+    	    .nav-arrow { width: 40px; height: 40px; font-size: 18px; }
+      	    .nav-arrow.prev { left: 10px; }
+      	    .nav-arrow.next { right: 10px; }
+	}
+	.footer {
+	    background: #ffffff;
+	    color: #9e1515;
+	    margin: 20px; auto;
+	}
+	    
+
+     </style>
+</head>
+<body style="font-family:Verdana;">
+	<div class="banner">
+	   <h1>Supreme Secondary Learner Government</h1>
+	   <p>"𝑾𝒆 𝒂𝒔𝒑𝒊𝒓𝒆 𝒕𝒐 𝒓𝒊𝒔𝒆 𝒃𝒆𝒚𝒐𝒏𝒅 𝒍𝒊𝒎𝒊𝒕𝒔 𝒂𝒏𝒅 𝒊𝒈𝒏𝒊𝒕𝒆 𝒑𝒐𝒕𝒆𝒏𝒕𝒊𝒂𝒍 𝒘𝒊𝒕𝒉𝒊𝒏 𝒆𝒗𝒆𝒓𝒚 𝒗𝒐𝒊𝒄𝒆" 🐦‍🔥</p>
+	</div>
+
+	<nav class="navbar">
+        <a href="index.html" class="active">HOME</a>
+        <a href="officers.html">OFFICERS</a>
+        <a href="projects.html">PROJECTS</a>
+        <a href="about.html">ABOUT US</a>
+        <div class="nav-line"></div>
+        </nav>
+
+	<div class="bodybox">
+	   <div class="latestupdates">
+		<span class="bg">LATEST UPDATES</span>
+		<div class="linekem"></div>
+	   </div>
+	   
+           <div class="carousel-kale">
+		<button class="arrows left" onclick="moveSlide(-1)" aria-label="Previous">←</button>
+
+		<div class="carousel-lagayan" id="carouselLagayan">
+
+			<div class="kale" data-index="0">
+
+				<div class="card-fb"style="height: 100%; width:100%;">
+				<iframe src="https://www.facebook.com/plugins/post.php?href=https%3A%2F%2Fwww.facebook.com%2Fphoto.php%3Ffbid%3D1677690607701027%26set%3Da.447909234012510%26type%3D3&show_text=true&width=500" width="500" height="804" style="border:none;overflow:hidden" scrolling="no" frameborder="0" allowfullscreen="true" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"></iframe>
+				</div> 
+
+				<div class="bodycard">
+				 <div>
+				  <span class="tagofcard">SSLG FACEBOOK PAGE</span>
+				  <h3 class="titlecard">Epitome!</h3>
+				  <p class="decard">🎸 | 𝐌𝐄𝐋𝐎𝐃𝐈𝐄𝐒 𝐓𝐇𝐀𝐓 𝐌𝐀𝐃𝐄 𝐓𝐇𝐄 𝐌𝐎𝐌𝐄𝐍𝐓 𝐔𝐍𝐅𝐎𝐑𝐆𝐄𝐓𝐓𝐀𝐁𝐋𝐄!</p>
+				 </div>
+				</div>
+			</div>
+	
+			<div class="kale" data-index="1">
+				<div class="card-fb">
+				 <iframe src="https://www.facebook.com/plugins/post.php?href=https%3A%2F%2Fwww.facebook.com%2Fssgimusnationalhighschool%2Fposts%2Fpfbid02JGTz2CyDpD5eSnuEAskuhn78a4ShgR8WSDeyMoM57PWaqZyQAj4CLX3Fyo2KSDPxl&show_text=true&width=500" width="500" height="717" style="border:none;overflow:hidden" scrolling="no" frameborder="0" allowfullscreen="true" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"></iframe>
+				</div>
+
+				<div class="bodycard">
+				 <div>
+				  <span class="tagofcard">SSLG FACEBOOK PAGE</span>
+				  <h3 class="titlecard">Page is Back!</h3>
+				  <p class="decard">📢 𝐅𝐎𝐑 𝐘𝐎𝐔𝐑 𝐈𝐍𝐅𝐎𝐑𝐌𝐀𝐓𝐈𝐎𝐍 | 𝐎𝐅𝐅𝐈𝐂𝐈𝐀𝐋 𝐏𝐀𝐆𝐄 𝐔𝐏𝐃𝐀𝐓𝐄</p>
+				 </div>
+				</div>
+			</div>
+
+			<div class="kale" data-index="2">
+
+				<div class="card-fb">
+				  <iframe src="https://www.facebook.com/plugins/post.php?href=https%3A%2F%2Fwww.facebook.com%2Fssgimusnationalhighschool%2Fposts%2F1677451994391555%3A29529833226627100&show_text=true&width=340" width="100%" height="100%" style="border:none;overflow:hidden" scrolling="no" frameborder="0" allowfullscreen="true" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"></iframe>
+				</div>
+
+				<div class="bodycard">
+				 <div>
+				  <span class="tagofcard">SSLG FACEBOOK PAGE</span>
+				  <h3 class="titlecard">SSLG Christmas Era</h3>
+				  <p class="decard">𝐌𝐀𝐘 𝐓𝐀𝐓𝐀𝐋𝐎 𝐏𝐀 𝐁𝐀 𝐒𝐀 𝐏𝐀𝐒𝐊𝐎 𝐍𝐆 𝐈𝐍𝐇𝐒? 🎄⭐</p>
+				 </div>
+				</div>
+			</div>
+
+			<div class="kale" data-index="3">
+
+				<div class="card-fb">
+				 <iframe src="https://www.facebook.com/plugins/video.php?height=476&href=https%3A%2F%2Fwww.facebook.com%2Fssgimusnationalhighschool%2Fvideos%2F2244396326108416%2F&show_text=true&width=267&t=0" width="100%" height="591" style="border:none;overflow:hidden" scrolling="no" frameborder="0" allowfullscreen="true" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" allowFullScreen="true"></iframe>
+				</div>
+
+				<div class="bodycard">
+				 <div>
+				  <span class="tagofcard">SSLG FACEBOOK PAGE</span>
+				  <h3 class="titlecard">Paskuhang Imuseno</h3>
+				  <p class="decard">PASKUHANG IMUSEÑO 2026 Imus National High School — One INHS, One Glow, One Magical Christmas Show ✨</p>
+				 </div>
+				</div>
+			</div>
+
+			<div class="kale" data-index="4">
+
+				<div class="card-fb">
+				 <iframe src="https://www.facebook.com/plugins/post.php?href=https%3A%2F%2Fwww.facebook.com%2Fpanitikletters%2Fposts%2Fpfbid07yk3r3zpdrmQJ3Bfx9H961TUxnjLQ9pE5dykmVdjNmFkJFzFnctJPryZFSjawbpPl&show_text=true&width=500" width="500" height="717" style="border:none;overflow:hidden" scrolling="no" frameborder="0" allowfullscreen="true" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"></iframe>
+				</div>
+
+				<div class="bodycard">
+				 <div>
+				  <span class="tagofcard">SSLG FACEBOOK PAGE</span>
+				  <h3 class="titlecard">School Survey from PI/IL</h3>
+				  <p class="decard">𝐈𝐒𝐀𝐍𝐆 𝐏𝐀𝐆𝐊𝐀𝐊𝐀𝐓𝐀𝐎𝐍 𝐔𝐏𝐀𝐍𝐆 𝐌𝐀𝐈𝐁𝐀𝐇𝐀𝐆𝐈 𝐀𝐍𝐆 𝐈𝐍𝐘𝐎𝐍𝐆 𝐏𝐀𝐍𝐀𝐍𝐀𝐖❗📢</p>
+				 </div>
+				</div>
+			</div>
+		</div>
+		<button class="arrows right" onClick="moveSlide(1)" aria-label="Previous">→</button>
+		<div class ="pagedots" id="pageDots"></div>
+	</div>
+	</div>
+	<div class="footer"><p><b>DISCLAIMER</b>
+This website was created for academic purposes only. The information presented may not be entirely accurate and serves only as example or reference.</p>
+</div>
+
+
+	<script>
+   		const cards = Array.from(document.querySelectorAll('.kale'));
+		const dotsContainer = document.getElementById('pageDots');
+		const total = cards.length;
+		let currentIndex = 2;
+
+		cards.forEach((_, idx) => {
+      	        const dot = document.createElement('button');
+      	        dot.className = 'dot';
+    	         dot.ariaLabel = `Go to slide ${idx + 1}`;
+      	        dot.addEventListener('click', () => {
+    	         currentIndex = idx;
+      	         renderCarousel();
+     	         });
+     	        dotsContainer.appendChild(dot);
+   	         });
+
+		cards.forEach((card, idx) => {
+      		card.addEventListener('click', () => {
+		if (idx !== currentIndex) {
+		currentIndex = idx;
+		renderCarousel();
+		}
+		});
+		});
+
+		function renderCarousel() {
+		const leftIndex = (currentIndex - 1 + total) % total;
+		const rightIndex = (currentIndex + 1) % total;
+
+		cards.forEach((card, idx) => {
+		card.classList.remove('is-gitna', 'is-kaliwa', 'is-kanan', 'is-tago-kaliwa', 'is-tago-kanan');
+
+		if (idx === currentIndex) {
+		card.classList.add('is-gitna');
+		} else if (idx === leftIndex) {
+		card.classList.add('is-kaliwa');
+		} else if (idx === rightIndex) {
+		card.classList.add('is-kanan');
+		} else {
+
+		const diff = (idx - currentIndex + total) % total;
+		if (diff > total / 2) {
+		card.classList.add('is-tago-kaliwa');
+		} else {
+		card.classList.add('is-tago-kanan');
+		}
+		}
+		});
+
+		const dots = dotsContainer.querySelectorAll('.dot');
+		dots.forEach((dot, idx) => {
+		dot.classList.toggle('active', idx === currentIndex);
+		});
+		}
+
+		function moveSlide(direction) {
+		currentIndex = (currentIndex + direction + total) % total;
+		renderCarousel();
+		}
+
+		document.addEventListener('keydown', (e) => {
+		if (e.key === 'ArrowLeft') moveSlide(-1);
+		if (e.key === 'ArrowRight') moveSlide(1);
+		});
+		
+		renderCarousel();
+  </script>
+
+</body>
+</html>

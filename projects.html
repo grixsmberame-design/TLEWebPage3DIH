@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Projects | SSLG</title>
+
+    <style>
+	.banner {
+	   width: 100%;
+	   height: 250px;
+	   background-image:
+	     linear-gradient(to left, rgba(0, 0, 0, 0) 30%, rgba(0, 0, 0, 0.85) 100%),
+	     url('SSLG Facebook Cover Page.png');
+
+	   background-size: 100% 100%; 
+           background-repeat: no-repeat;
+           background-position: center; 
+           background-color: #111;
+	   color: white;
+	   text-align: left;
+
+	   display: flex;
+	   flex-direction: column;
+	   justify-content: flex-end;
+	   align-items: left;
+	   padding-bottom: 85px;
+	   padding-left: 50px;
+	   box-sizing: border-box;
+	   border-radius: 15px 15px 0 0;
+	}
+	.banner h1 {
+	   margin: 0 0 5px 0;
+	}
+	.banner p {
+	   margin: 0;
+	}
+	.navbar {
+            background-color: #ffffff;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 25px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+            border-radius: 0 0 0 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .navbar a {
+            background-color: #9e1515;
+            color: white;
+            text-decoration: none;
+            padding: 8px 18px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+        .navbar a.active {
+            background-color: #580606;
+            text-decoration: none;
+        }
+        .navbar a:hover {
+            background-color: #580606;
+        }
+        .nav-line {
+            flex-grow: 1;
+            height: 3px;
+            background-color: #9e1515;
+            margin-left: 15px;
+            border-radius: 2px;
+        }
+	.bodybox {
+	    background: linear-gradient(#9e1515, #580606);
+            border-radius: 15px;
+            padding: 25px 30px;
+            margin-top: 20px;
+            min-height: 300px;
+            box-sizing: border-box;
+	}
+	.latestupdates {
+	    display: flex;
+	    align-items: center;
+	    gap: 15px;
+	    margin-bottom: 25px;
+	}
+	.bg {
+	    background-color: #ffffff;
+            color: #9e1515;
+            font-weight: bold;
+            font-size: 13px;
+            padding: 6px 14px;
+            border-radius: 6px;
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+	}
+	.project-container {
+   	    position: relative;
+    	    width: 100%;
+  	    max-width: 1120px;
+            background: rgba(255, 255, 255, 0.15);
+  	    border: 2px solid rgba(255, 255, 255, 0.4);
+   	    border-radius: 18px;
+    	    padding: 40px 25px 25px 25px;
+   	    margin: 30px auto;
+   	    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+	}
+
+	.project-tab {
+    	    position: absolute;
+    	    top: -18px;
+   	    left: 25px;
+    	    background: #9e1515;
+    	    color: #ffffff;
+   	    font-size: 14px;
+   	    font-weight: bold;
+    	    padding: 10px 22px;
+  	    border-radius: 10px;
+   	    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+   	    letter-spacing: 0.5px;
+   	    border: 1px solid rgba(255, 255, 255, 0.6);
+	}
+	.project-content-box {
+   	    width: 100%;
+   	    max-height: 400px;
+   	    overflow-y: auto;    	   
+	    background: #9e1515;
+  	    border-radius: 12px;
+  	    border: 1px solid rgba(0, 0, 0, 0.1);
+  	    box-sizing: border-box;
+            padding: 25px;
+  	    color: #ffffff;
+  	    font-size: 15px;
+  	    line-height: 1.6;
+	}
+
+	.linekem {
+	    flex-grow: 1;
+            height: 3px;
+            background-color: white;
+            border-radius: 2px;
+	}
+	.footer {
+	    background: #ffffff;
+	    color: #9e1515;
+	    margin: 20px; auto;
+	}
+     </style>
+</head>
+<body style="font-family:Verdana;">
+	<div class="banner">
+	   <h1>Supreme Secondary Learner Government</h1>
+	   <p>"𝑾𝒆 𝒂𝒔𝒑𝒊𝒓𝒆 𝒕𝒐 𝒓𝒊𝒔𝒆 𝒃𝒆𝒚𝒐𝒏𝒅 𝒍𝒊𝒎𝒊𝒕𝒔 𝒂𝒏𝒅 𝒊𝒈𝒏𝒊𝒕𝒆 𝒑𝒐𝒕𝒆𝒏𝒕𝒊𝒂𝒍 𝒘𝒊𝒕𝒉𝒊𝒏 𝒆𝒗𝒆𝒓𝒚 𝒗𝒐𝒊𝒄𝒆" 🐦‍🔥</p>
+	</div>
+
+	<nav class="navbar">
+        <a href="index.html">HOME</a>
+        <a href="officers.html">OFFICERS</a>
+        <a href="projects.html" class="active">PROJECTS</a>
+        <a href="about.html">ABOUT US</a>
+        <div class="nav-line"></div>
+        </nav>
+
+	<div class="bodybox">
+	   <div class="latestupdates">
+		<span class="bg">PROJECTS</span>
+		<div class="linekem"></div>
+		</div>
+	<div class="project-container">
+   		 <div class="project-tab">MAKADIYOS</div>
+   			 <div class="project-content-box">
+       			 <p><b>1. Higit sa Talata: Lingguhang Minuto ng Pananampalataya</b> - 
+
+Ang bawat flag ceremony ay maglalaan ng 1-2 minuto (o higit pa) para sa mga salita ng karunungan mula sa mga nakatalagang departamento o SSLG officer. Layunin nitong boluntaryong ibahagi ang pananampalataya at mga kwento mula sa Poong Maykapal.</p>
+
+<p><b>2. Himig ng Pagpupuri </b>- 
+
+Isang musical experience na pinagsasama ang praise, worship, at spiritual connection sa pamamagitan ng uplifting performances at inspirational messages (maaaring makipagtulungan sa Teatro).</p>
+      
+    		</div>
+	</div>
+
+	<div class="project-container">
+   		 <div class="project-tab">MAKATAO</div>
+   			 <div class="project-content-box">
+       			 <p><b>1. Kalinga: Tulong ng Kabataan</b> - 
+
+Pag-aanunsyo ng proyektong ito para sa mga estudyanteng nais mag-apply at tumanggap ng mga donasyong gamit (tulad ng school supplies at damit) na dadaan sa isang interview upang mapili ang mga benepisyaryo.</p>
+
+<p><b>2. Gabay: Galing at Bayanihang Pamumuno, Lider na May Diwa at Gawa </b>- 
+
+Para sa mga aspiring student leaders at organization members na gustong i-develop ang kanilang leadership skills sa pamamagitan ng team-building activities at collaborative group challenges.</p>
+      
+    		</div>
+	</div>
+
+		<div class="project-container">
+   		 <div class="project-tab">MAKAKALIKASAN</div>
+   			 <div class="project-content-box">
+       			 <p><b>1. Eco-Breathe: Nurture the Nature</b> - 
+
+Pag-adopt ng air-purifying plants para sa mga silid-aralan na nakakaranas ng mabahong amoy dahil sa paligid. Magbibigay ang SSLG ng mga halaman mula sa DENR na aalagaan ng mga estudyante hanggang sa pagtatapos ng taong panuruan.</p>
+
+<p><b>2. Lihim ng Laman, Para sa Kalikasan </b>- 
+
+Isang school-wide campaign o contest upang bawasan ang basura at itaguyod ang sustainability, na nagtatampok ng creative challenges at incentives para sa eco-friendly habits</p>
+      
+    		</div>
+	</div>
+
+			<div class="project-container">
+   		 <div class="project-tab">MAKAKABANSA</div>
+   			 <div class="project-content-box">
+       			 <p><b>1. Festival Queens Pageant</b> - 
+
+Pageant ng mga festival queen mula sa iba't ibang festival sa buong bansa upang i-highlight ang kultura, kagandahan, at kasaysayan ng iba't ibang lalawigan sa Pilipinas (maaaring recycled o hindi).</p>
+
+<p><b>2. Sinebayani </b>- 
+
+Paglikha ng short film na nagpapakita ng buhay at legasiya ng mga makasaysayang bayani (tulad nina Jose Rizal at Andres Bonifacio) o personal heroes mula sa pamilya at komunidad, na nagtatampok sa kanilang tapang at kontribusyon.</p>
+      
+    		</div>
+</div>
+</div>
+	<div class="footer"><p><b>DISCLAIMER</b>
+This website was created for academic purposes only. The information presented may not be entirely accurate and serves only as example or reference.</p>
+</div>
+
+
+
+
+
+</body>
+</html>

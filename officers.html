@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Officers | SSLG</title>
+
+    <style>
+        body {
+            font-family: Verdana, sans-serif;
+            margin: 8px;
+        }
+
+        .banner {
+            width: 100%;
+            height: 250px;
+            background-image:
+                linear-gradient(to left, rgba(0, 0, 0, 0) 30%, rgba(0, 0, 0, 0.85) 100%),
+                url('SSLG Facebook Cover Page.png');
+            background-size: 100% 100%;
+            background-repeat: no-repeat;
+            background-position: center;
+            background-color: #111;
+            color: white;
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            align-items: flex-start;
+            padding-bottom: 85px;
+            padding-left: 50px;
+            box-sizing: border-box;
+            border-radius: 15px 15px 0 0;
+        }
+
+        .banner h1 { margin: 0 0 5px 0; }
+        .banner p { margin: 0; }
+
+       
+        .navbar {
+            background-color: #ffffff;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 25px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar a {
+            background-color: #9e1515;
+            color: white;
+            text-decoration: none;
+            padding: 8px 18px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .navbar a.active { background-color: #580606; }
+        .navbar a:hover { background-color: #580606; }
+
+        .nav-line {
+            flex-grow: 1;
+            height: 3px;
+            background-color: #9e1515;
+            margin-left: 15px;
+            border-radius: 2px;
+        }
+
+      
+        .bodybox {
+            background: linear-gradient(#9e1515, #580606);
+            border-radius: 15px;
+            padding: 25px 30px;
+            margin-top: 20px;
+            min-height: 300px;
+            box-sizing: border-box;
+        }
+
+        .latestupdates {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .bg {
+            background-color: #ffffff;
+            color: #9e1515;
+            font-weight: bold;
+            font-size: 13px;
+            padding: 6px 14px;
+            border-radius: 6px;
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+        }
+
+        .linekem {
+            flex-grow: 1;
+            height: 3px;
+            background-color: white;
+            border-radius: 2px;
+        }
+
+        
+        .officer-tab {
+            position: absolute;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .officers-container {
+            display: flex;
+            gap: 25px;
+            align-items: flex-start;
+        }
+
+        .officers-selector {
+            flex: 1;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            padding-top: 5px;
+        }
+
+        .officer-btn {
+            background-color: #f0f0d0;
+            color: #580606;
+            border-radius: 12px;
+            min-height: 75px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+            padding: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-size: 13px;
+        }
+
+        .officer-btn:hover {
+            background-color: #ffffff;
+        }
+
+     
+        #tab-president:checked ~ .officers-container label[for="tab-president"],
+        #tab-vp:checked ~ .officers-container label[for="tab-vp"],
+        #tab-secretary:checked ~ .officers-container label[for="tab-secretary"],
+        #tab-treasurer:checked ~ .officers-container label[for="tab-treasurer"],
+        #tab-auditor:checked ~ .officers-container label[for="tab-auditor"],
+        #tab-pio:checked ~ .officers-container label[for="tab-pio"],
+        #tab-po:checked ~ .officers-container label[for="tab-po"],
+        #tab-representatives:checked ~ .officers-container label[for="tab-representatives"] {
+            background-color: #ffffff;
+            outline: 3px solid #9e1515;
+        }
+
+        .officers-content {
+            flex: 2.2;
+            min-width: 0;
+        }
+
+        .officer-section { display: none; }
+
+        #tab-president:checked ~ .officers-container #president,
+        #tab-vp:checked ~ .officers-container #vp,
+        #tab-secretary:checked ~ .officers-container #secretary,
+        #tab-treasurer:checked ~ .officers-container #treasurer,
+        #tab-auditor:checked ~ .officers-container #auditor,
+        #tab-pio:checked ~ .officers-container #pio,
+        #tab-po:checked ~ .officers-container #po,
+        #tab-representatives:checked ~ .officers-container #representatives {
+            display: block;
+        }
+
+      
+        .profile-card {
+            display: flex;
+            align-items: stretch;
+            min-height: 310px;
+        }
+
+        .profile-photos {
+            background-color: #f0f0d0;
+            border-radius: 15px;
+            padding: 20px;
+            width: 34%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 15px;
+            z-index: 2;
+            box-sizing: border-box;
+        }
+
+        .profile-photos img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border: 5px solid white;
+            border-radius: 8px;
+            box-sizing: border-box;
+        }
+
+        .profile-info {
+            background-color: #ffffff;
+            color: #333;
+            border-radius: 0 15px 15px 0;
+            padding: 25px 35px;
+            flex: 1;
+            margin: 25px 0 25px -5px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            box-sizing: border-box;
+        }
+
+        .profile-info h2 {
+            color: #9e1515;
+            margin: 5px 0;
+            font-size: 20px;
+        }
+
+        .profile-info h3 { margin: 5px 0; }
+
+        .profile-info p {
+            font-size: 14px;
+            line-height: 1.6;
+            margin: 8px 0 20px;
+        }
+
+        .profile-divider {
+            width: 65%;
+            height: 3px;
+            background-color: #9e1515;
+            border-radius: 5px;
+            margin-bottom: 12px;
+        }
+
+      
+        .representatives-box {
+            background-color: #f0f0d0;
+            border-radius: 15px;
+            padding: 20px;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px 12px;
+        }
+
+        .rep-card {
+            text-align: center;
+            min-width: 0;
+        }
+
+        .rep-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border: 4px solid #f0f0d0;
+            border-radius: 10px;
+            display: block;
+            box-sizing: border-box;
+        }
+
+        .rep-card h3 {
+            font-size: 13px;
+            color: #580606;
+            margin: 8px 0 3px;
+        }
+
+        .rep-card p {
+            font-size: 11px;
+            margin: 0;
+            color: #333;
+        }
+
+   
+        @media (max-width: 750px) {
+            .banner {
+                height: 220px;
+                padding-left: 25px;
+                padding-bottom: 55px;
+            }
+
+            .banner h1 { font-size: 22px; }
+            .banner p { font-size: 11px; }
+
+            .navbar {
+                flex-wrap: wrap;
+                padding: 10px;
+                gap: 7px;
+            }
+
+            .navbar a {
+                padding: 7px 10px;
+                font-size: 11px;
+            }
+
+            .nav-line { display: none; }
+            .bodybox { padding: 18px 15px; }
+
+            .officers-container { flex-direction: column; }
+
+            .officers-content,
+            .officers-selector {
+                width: 100%;
+                flex: auto;
+            }
+
+            .officers-selector {
+                grid-template-columns: repeat(3, 1fr);
+                order: -1;
+            }
+
+            .officer-btn {
+                min-height: 55px;
+                font-size: 10px;
+            }
+
+            .profile-card { min-height: 250px; }
+
+            .profile-photos {
+                width: 38%;
+                padding: 12px;
+            }
+
+            .profile-photos img { height: 100px; }
+            .profile-info { padding: 15px; }
+            .profile-info h2 { font-size: 15px; }
+            .profile-info p { font-size: 12px; }
+
+            .representatives-box {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 12px 8px;
+                padding: 12px;
+            }
+
+            .rep-card img { height: 75px; }
+            .rep-card h3 { font-size: 10px; }
+            .rep-card p { font-size: 9px; }
+        }
+	.footer {
+	    background: #ffffff;
+	    color: #9e1515;
+	    margin: 20px; auto;
+	}
+    </style>
+</head>
+
+<body>
+
+    <div class="banner">
+        <h1>Supreme Secondary Learner Government</h1>
+        <p>"𝑾𝒆 𝒂𝒔𝒑𝒊𝒓𝒆 𝒕𝒐 𝒓𝒊𝒔𝒆 𝒃𝒆𝒚𝒐𝒏𝒅 𝒍𝒊𝒎𝒊𝒕𝒔 𝒂𝒏𝒅 𝒊𝒈𝒏𝒊𝒕𝒆 𝒑𝒐𝒕𝒆𝒏𝒕𝒊𝒂𝒍 𝒘𝒊𝒕𝒉𝒊𝒏 𝒆𝒗𝒆𝒓𝒚 𝒗𝒐𝒊𝒄𝒆" 🐦‍🔥</p>
+    </div>
+
+    <nav class="navbar">
+        <a href="index.html">HOME</a>
+        <a href="officers.html" class="active">OFFICERS</a>
+        <a href="projects.html">PROJECTS</a>
+        <a href="about.html">ABOUT US</a>
+        <div class="nav-line"></div>
+    </nav>
+
+    <div class="bodybox">
+
+        <div class="latestupdates">
+            <span class="bg">OFFICERS</span>
+            <div class="linekem"></div>
+        </div>
+
+        <input class="officer-tab" type="radio" name="officer" id="tab-president" checked>
+        <input class="officer-tab" type="radio" name="officer" id="tab-vp">
+        <input class="officer-tab" type="radio" name="officer" id="tab-secretary">
+        <input class="officer-tab" type="radio" name="officer" id="tab-treasurer">
+        <input class="officer-tab" type="radio" name="officer" id="tab-auditor">
+        <input class="officer-tab" type="radio" name="officer" id="tab-pio">
+        <input class="officer-tab" type="radio" name="officer" id="tab-po">
+        <input class="officer-tab" type="radio" name="officer" id="tab-representatives">
+
+        <div class="officers-container">
+
+            <div class="officers-content">
+
+                <div class="officer-section" id="president">
+                    <div class="profile-card">
+                        <div class="profile-photos">
+                            <img src="_D7K9137.jpg" alt="President">
+                        </div>
+                        <div class="profile-info">
+                            <h2>PRESIDENT</h2>
+                            <div class="profile-divider"></div>
+                            <h3>Petronio, Josievelle Rayne</h3>
+                            
+                        </div>
+                    </div>
+                </div>
+
+                <div class="officer-section" id="vp">
+                    <div class="profile-card">
+                        <div class="profile-photos">
+                            <img src="Reyes, Jhannah - Copy.jpg" alt="Vice President">
+                          </div>
+                        <div class="profile-info">
+                            <h2>VICE PRESIDENT</h2>
+                            <div class="profile-divider"></div>
+                            <h3>Reyes, Jhannah Amira</h3>
+                   
+                         </div>
+                    </div>
+                </div>
+
+                <div class="officer-section" id="secretary">
+                    <div class="profile-card">
+                        <div class="profile-photos">
+                            <img src="_D7K8931.jpg" alt="Secretary">
+                        </div>
+                        <div class="profile-info">
+                            <h2>SECRETARY</h2>
+                            <div class="profile-divider"></div>
+                            <h3>Magno, Presil Joy</h3>
+                           </div>
+                    </div>
+                </div>
+
+                <div class="officer-section" id="treasurer">
+                    <div class="profile-card">
+                        <div class="profile-photos">
+                            <img src="Jabay, Alfred  - Copy.jpg" alt="Treasurer">
+                        </div>
+                        <div class="profile-info">
+                            <h2>TREASURER</h2>
+                            <div class="profile-divider"></div>
+                            <h3>Jabay, Alfred Louise</h3>
+                           </div>
+                    </div>
+                </div>
+
+                <div class="officer-section" id="auditor">
+                    <div class="profile-card">
+                        <div class="profile-photos">
+                            <img src="Pangilinan, Kate Andrea N. - Copy.jpg" alt="Auditor">
+                        </div>
+                        <div class="profile-info">
+                            <h2>AUDITOR</h2>
+                            <div class="profile-divider"></div>
+                            <h3>Pangilinan, Kate Andrea</h3>
+                           
+                        </div>
+                    </div>
+                </div>
+
+                <div class="officer-section" id="pio">
+                    <div class="profile-card">
+                        <div class="profile-photos">
+                            <img src="Berame - Copy.jpg" alt="PIO 1">
+                            <img src="_D7K8986.jpg" alt="PIO 2">
+                        </div>
+                        <div class="profile-info">
+                            <h2>PUBLIC INFORMATION OFFICER</h2>
+                            <div class="profile-divider"></div>
+                            <h3>Berame, Grix Sean Marione</h3>
+
+                            <h2>PUBLIC INFORMATION OFFICER</h2>
+                            <div class="profile-divider"></div>
+                            <h3>Nato, Luckey Edh Ethan</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="officer-section" id="po">
+                    <div class="profile-card">
+                        <div class="profile-photos">
+                            <img src="Saliva,Angel Angeles - Copy.jpg" alt="PO 1">
+                            <img src="Montances, Rossette Angela F - Copy.jpg" alt="PO 2">
+                        </div>
+                        <div class="profile-info">
+                            <h2>PEACE OFFICER</h2>
+                            <div class="profile-divider"></div>
+                            <h3>Saliva, Angel</h3>
+
+                            <h2>PEACE OFFICER</h2>
+                            <div class="profile-divider"></div>
+                            <h3>Montances, Rossette Angela</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="officer-section" id="representatives">
+                    <div class="representatives-box">
+
+                        <div class="rep-card">
+                            <img src="Agusa, Jesielle.jpeg" alt="Representative 1">
+                            <h3>Legaspi, Sofia Lorraine</h3>
+                            <p>G7 Representative</p>
+                        </div>
+
+                        <div class="rep-card">
+                            <img src="De Leon, Aleahya G7 Representative  - Copy.jpeg" alt="Representative 2">
+                            <h3>De Leon, Aleahya</h3>
+                            <p>G7 Representative</p>
+                        </div>
+
+                        <div class="rep-card">
+                            <img src="Macutay Chloee G8 Rep - Copy.jpg" alt="Representative 3">
+                            <h3>Macutay, Chloee</h3>
+                            <p>G8 Representative</p>
+                        </div>
+
+                        <div class="rep-card">
+                            <img src="Cuello, Ronna Allaine S. - Copy.jpg" alt="Representative 4">
+                            <h3>Cuello, Ronna Alaine</h3>
+                            <p> G8 Representative</p>
+                        </div>
+
+                        <div class="rep-card">
+                            <img src="_D7K9121.jpg" alt="Representative 5">
+                            <h3>Atienza, Mikyla Allison</h3>
+                            <p>G9 Representative</p>
+                        </div>
+
+                        <div class="rep-card">
+                            <img src="_D7K9104.jpg" alt="Representative 6">
+                            <h3>Ramos, Paul Jake</h3>
+                            <p>G9 Representative</p>
+                        </div>
+
+                        <div class="rep-card">
+                            <img src="_D7K8944.jpg" alt="Representative 7">
+                            <h3>Ocampo, Harvey</h3>
+                            <p>G10 Representative</p>
+                        </div>
+
+                        <div class="rep-card">
+                            <img src="Labuguen, Naigel Khyle.jpg" alt="Representative 8">
+                            <h3>Labuguen, Naigel</h3>
+                            <p>G10 Representative</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="officers-selector">
+                <label class="officer-btn" for="tab-president">PRESIDENT</label>
+                <label class="officer-btn" for="tab-vp">VICE PRESIDENT</label>
+                <label class="officer-btn" for="tab-secretary">SECRETARY</label>
+                <label class="officer-btn" for="tab-treasurer">TREASURER</label>
+                <label class="officer-btn" for="tab-auditor">AUDITOR</label>
+                <label class="officer-btn" for="tab-pio">PUBLIC INFORMATION OFFICER</label>
+                <label class="officer-btn" for="tab-po">PEACE OFFICER</label>
+                <label class="officer-btn" for="tab-representatives">REPRESENTATIVES</label>
+            </div>
+        </div>
+    </div>
+<div class="footer"><p><b>DISCLAIMER</b>
+This website was created for academic purposes only. The information presented may not be entirely accurate and serves only as example or reference.</p>
+</div>
+
+</body>
+</html>
